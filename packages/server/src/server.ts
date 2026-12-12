@@ -73,7 +73,7 @@ import {
 } from "./viewTail.js";
 import { AoniaError, createAonia, parseLoginOutput, type Aonia, type Profile } from "@harjjotsinghh/aonia";
 
-export const HELICON_VERSION = "0.23.7";
+export const HELICON_VERSION = "0.23.8";
 
 export interface HostExit {
   code: number | null;
@@ -885,7 +885,19 @@ export class HeliconServer {
   }
 
   async listen(): Promise<{ port: number; host: string }> {
-    await new Promise<void>((resolve) => this.server.listen(this.options.port, this.options.host, resolve));
+    await new Promise<void>((resolve, reject) => {
+      const onError = (error: Error) => {
+        this.server.off("listening", onListening);
+        reject(error);
+      };
+      const onListening = () => {
+        this.server.off("error", onError);
+        resolve();
+      };
+      this.server.once("error", onError);
+      this.server.once("listening", onListening);
+      this.server.listen(this.options.port, this.options.host);
+    });
     const address = this.server.address();
     const port = typeof address === "object" && address ? address.port : this.options.port;
     // No sweep at startup: which threads are busy in other Muse clients is only known after discovery.
