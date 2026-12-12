@@ -1,0 +1,13 @@
+{
+  "productName": "Helicon Koine",
+  "identifier": "dev.eulogiakoine.helicon-koine",
+  "version": "0.23.8-koine.1",
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk1NEVGRkQ3QURBQ0Y3NjIKUldSaTk2eXQxLzlPbGJ5eDFMWlZMQkczbmRDNjRIWi9Lcm4wNnppWk53eXJtYXVKdmwyMjVDYXUK",
+      "endpoints": [
+        "https://github.com/EulogiaKoine/helicon-koine/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

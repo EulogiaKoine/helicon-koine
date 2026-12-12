@@ -8,7 +8,8 @@
     "build": "tauri build",
     "bundle:server": "node scripts/bundle-server.mjs",
     "tauri": "tauri",
-    "fetch:node": "node scripts/fetch-node.mjs"
+    "fetch:node": "node scripts/fetch-node.mjs",
+    "build:koine": "tauri build --config src-tauri/tauri.koine.conf.json"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
